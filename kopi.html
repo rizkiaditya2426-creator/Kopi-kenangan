@@ -1,0 +1,4320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#6f4e37">
+  <meta name="description" content="Kopi Kenangan - Secangkir Kenangan, Untuk Setiap Momen.">
+
+  <title>Kopi Kenangan — Secangkir Kenangan, Untuk Setiap Momen</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* =========================================================
+       ROOT & VARIABLES
+    ========================================================= */
+    :root {
+      --coffee-950: #21150f;
+      --coffee-900: #2d1b12;
+      --coffee-800: #3c2518;
+      --coffee-700: #543521;
+      --coffee-600: #6f4e37;
+      --coffee-500: #8b6547;
+      --coffee-400: #a98261;
+
+      --cream: #f8f2e9;
+      --cream-dark: #eee3d2;
+      --white: #ffffff;
+      --black: #171311;
+
+      --green: #5d704d;
+      --green-light: #e4ebdc;
+
+      --text: #2c221d;
+      --text-light: #75685f;
+      --border: rgba(80, 55, 39, 0.12);
+
+      --shadow-sm: 0 8px 25px rgba(54, 35, 24, .07);
+      --shadow-md: 0 20px 55px rgba(54, 35, 24, .12);
+      --shadow-lg: 0 30px 80px rgba(54, 35, 24, .18);
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
+      --radius-xl: 42px;
+
+      --transition: .35s cubic-bezier(.2,.8,.2,1);
+    }
+
+    body.dark {
+      --cream: #191311;
+      --cream-dark: #241a15;
+      --white: #211915;
+
+      --text: #f6eee7;
+      --text-light: #b8a99f;
+      --border: rgba(255,255,255,.1);
+
+      --shadow-sm: 0 8px 25px rgba(0,0,0,.2);
+      --shadow-md: 0 20px 55px rgba(0,0,0,.3);
+      --shadow-lg: 0 30px 80px rgba(0,0,0,.4);
+    }
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background .4s ease, color .4s ease;
+    }
+
+    body.cart-open {
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    section {
+      position: relative;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* =========================================================
+       UTILITIES
+    ========================================================= */
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--coffee-600);
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 10px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      color: var(--text);
+    }
+
+    .section-desc {
+      color: var(--text-light);
+      max-width: 600px;
+      margin-top: 18px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-center .section-label {
+      justify-content: center;
+    }
+
+    .text-center .section-desc {
+      margin-inline: auto;
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .92rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--coffee-700);
+      box-shadow: 0 10px 25px rgba(84, 53, 33, .2);
+    }
+
+    .btn-primary:hover {
+      background: var(--coffee-800);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(84, 53, 33, .28);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-light {
+      background: var(--cream);
+      color: var(--coffee-800);
+    }
+
+    .btn-light:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================
+       HEADER / NAVBAR
+    ========================================================= */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 10px 0;
+      background: color-mix(in srgb, var(--cream) 90%, transparent);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 5px 30px rgba(0,0,0,.06);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--coffee-800);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--coffee-700);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(84,53,33,.22);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: var(--text-light);
+      font-size: .9rem;
+      font-weight: 600;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--coffee-600);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--coffee-600);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .icon-btn {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #c9513e;
+      color: white;
+      font-size: .65rem;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(169,130,97,.22), transparent 25%),
+        var(--cream);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(111,78,55,.1);
+      border-radius: 50%;
+      right: -170px;
+      top: 15%;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px dashed rgba(111,78,55,.12);
+      border-radius: 50%;
+      right: 0;
+      top: 30%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 90px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(111,78,55,.08);
+      color: var(--coffee-700);
+      border: 1px solid rgba(111,78,55,.1);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .78rem;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow i {
+      font-size: .75rem;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.4rem, 7vw, 6.4rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      max-width: 730px;
+    }
+
+    .hero-title span {
+      color: var(--coffee-600);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      max-width: 550px;
+      color: var(--text-light);
+      font-size: 1.04rem;
+      margin: 25px 0 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-visual {
+      min-height: 620px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-circle {
+      position: absolute;
+      width: min(520px, 90%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #dbc7ae, #b99876);
+      box-shadow: inset -30px -30px 80px rgba(70,40,20,.13);
+    }
+
+    .hero-circle::before {
+      content: "";
+      position: absolute;
+      inset: 30px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+    }
+
+    .coffee-cup {
+      width: min(390px, 75%);
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 35px 30px rgba(49,28,15,.25));
+      animation: floatCup 5s ease-in-out infinite;
+      transform: translateZ(0);
+    }
+
+    @keyframes floatCup {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-16px) rotate(2deg); }
+    }
+
+    .bean {
+      position: absolute;
+      width: 18px;
+      height: 30px;
+      background: var(--coffee-800);
+      border-radius: 50% 40% 50% 40%;
+      opacity: .75;
+      z-index: 1;
+    }
+
+    .bean::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: rgba(255,255,255,.15);
+      left: 8px;
+      top: 5px;
+      transform: rotate(25deg);
+      border-radius: 5px;
+    }
+
+    .bean-1 { top: 10%; left: 5%; transform: rotate(30deg); }
+    .bean-2 { top: 70%; right: 8%; transform: rotate(-20deg) scale(.7); }
+    .bean-3 { bottom: 5%; left: 18%; transform: rotate(70deg) scale(.8); }
+    .bean-4 { top: 23%; right: 2%; transform: rotate(55deg) scale(.65); }
+
+    .hero-note {
+      position: absolute;
+      right: 0;
+      bottom: 80px;
+      z-index: 4;
+      background: var(--white);
+      padding: 14px 17px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .hero-note-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--green-light);
+      color: var(--green);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-note strong {
+      display: block;
+      font-size: .85rem;
+    }
+
+    .hero-note small {
+      color: var(--text-light);
+      font-size: .7rem;
+    }
+
+    /* =========================================================
+       STATS
+    ========================================================= */
+    .stats {
+      margin-top: -1px;
+      background: var(--coffee-800);
+      color: white;
+      padding: 42px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 10px;
+      position: relative;
+    }
+
+    .stat:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: rgba(255,255,255,.15);
+    }
+
+    .stat-number {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      color: rgba(255,255,255,.68);
+      font-size: .8rem;
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       MENU
+    ========================================================= */
+    .menu-section {
+      background: var(--cream);
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      background: transparent;
+      border-radius: 999px;
+      color: var(--text-light);
+      font-size: .82rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--coffee-700);
+      color: white;
+      border-color: var(--coffee-700);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      animation: productIn .45s ease both;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-md);
+    }
+
+    @keyframes productIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-image {
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .product-image img {
+      height: 100%;
+      transition: transform .6s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.07);
+    }
+
+    .product-tag {
+      position: absolute;
+      left: 13px;
+      top: 13px;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(10px);
+      color: var(--coffee-700);
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      line-height: 1.2;
+    }
+
+    .rating {
+      color: #d59b36;
+      font-size: .75rem;
+      white-space: nowrap;
+    }
+
+    .rating span {
+      color: var(--text-light);
+      margin-left: 3px;
+    }
+
+    .product-desc {
+      color: var(--text-light);
+      font-size: .8rem;
+      margin: 10px 0 17px;
+      min-height: 40px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.03rem;
+    }
+
+    .add-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--coffee-700);
+      color: white;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .add-btn:hover {
+      transform: scale(1.08) rotate(5deg);
+      background: var(--coffee-900);
+    }
+
+    /* =========================================================
+       PROMO
+    ========================================================= */
+    .promo-section {
+      padding: 40px 0 110px;
+    }
+
+    .promo-card {
+      min-height: 390px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(100deg, rgba(42,24,15,.96), rgba(42,24,15,.65)),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85") center/cover;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 55px;
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+
+    .promo-label {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      margin-bottom: 17px;
+    }
+
+    .promo-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: .98;
+      letter-spacing: -.04em;
+    }
+
+    .promo-desc {
+      color: rgba(255,255,255,.72);
+      margin: 17px 0 24px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .time-box {
+      min-width: 60px;
+      text-align: center;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    .time-box span {
+      font-size: .6rem;
+      color: rgba(255,255,255,.6);
+      text-transform: uppercase;
+    }
+
+    .promo-circle {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -100px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+    }
+
+    .promo-circle::before,
+    .promo-circle::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .promo-circle::before {
+      inset: 60px;
+    }
+
+    .promo-circle::after {
+      inset: 120px;
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image-main {
+      height: 560px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .about-image-main img {
+      height: 100%;
+    }
+
+    .about-badge {
+      position: absolute;
+      right: -35px;
+      bottom: 40px;
+      background: var(--coffee-700);
+      color: white;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      border: 7px solid var(--cream);
+      box-shadow: var(--shadow-md);
+      transform: rotate(8deg);
+    }
+
+    .about-badge strong {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .about-text {
+      margin-top: 25px;
+      color: var(--text-light);
+    }
+
+    .about-list {
+      display: grid;
+      gap: 13px;
+      margin: 28px 0;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    .check {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      background: var(--green-light);
+      color: var(--green);
+      border-radius: 50%;
+      font-size: .7rem;
+    }
+
+    /* =========================================================
+       FEATURES
+    ========================================================= */
+    .features-section {
+      background: var(--cream-dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+      margin-top: 55px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 23px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+      font-size: .82rem;
+    }
+
+    /* =========================================================
+       TESTIMONIAL
+    ========================================================= */
+    .testimonial-section {
+      overflow: hidden;
+    }
+
+    .testimonial-wrap {
+      max-width: 820px;
+      margin: 50px auto 0;
+      position: relative;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-xl);
+      padding: 50px;
+      text-align: center;
+      min-height: 330px;
+      display: none;
+      animation: testimonialIn .45s ease;
+    }
+
+    .testimonial-card.active {
+      display: block;
+    }
+
+    @keyframes testimonialIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .quote-icon {
+      color: var(--coffee-400);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-comment {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      line-height: 1.4;
+      max-width: 680px;
+      margin: 0 auto 25px;
+    }
+
+    .testimonial-user {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .user-info {
+      text-align: left;
+    }
+
+    .user-info strong {
+      display: block;
+      font-size: .85rem;
+    }
+
+    .user-info span {
+      color: var(--text-light);
+      font-size: .7rem;
+    }
+
+    .testimonial-stars {
+      color: #d59b36;
+      font-size: .72rem;
+      margin-bottom: 7px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .carousel-btn:hover {
+      background: var(--coffee-700);
+      color: white;
+    }
+
+    /* =========================================================
+       LOCATIONS
+    ========================================================= */
+    .locations-section {
+      background: var(--cream-dark);
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 50px;
+    }
+
+    .location-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .location-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .location-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--coffee-700);
+      background: rgba(111,78,55,.09);
+      margin-bottom: 18px;
+    }
+
+    .location-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      margin-bottom: 7px;
+    }
+
+    .location-card p {
+      color: var(--text-light);
+      font-size: .78rem;
+      margin-bottom: 5px;
+    }
+
+    .location-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 14px;
+      color: var(--coffee-600);
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       NEWSLETTER
+    ========================================================= */
+    .newsletter {
+      padding: 90px 0;
+    }
+
+    .newsletter-card {
+      border-radius: var(--radius-xl);
+      background: var(--coffee-800);
+      color: white;
+      padding: 65px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter-card::before {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      top: -210px;
+      left: -100px;
+    }
+
+    .newsletter-card::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      bottom: -250px;
+      right: -100px;
+    }
+
+    .newsletter-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .newsletter .section-label {
+      color: #d8bda4;
+    }
+
+    .newsletter .section-title {
+      color: white;
+    }
+
+    .newsletter .section-desc {
+      color: rgba(255,255,255,.65);
+    }
+
+    .newsletter-form {
+      max-width: 500px;
+      margin: 27px auto 0;
+      display: flex;
+      gap: 8px;
+      padding: 6px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      padding: 0 15px;
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(255,255,255,.45);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: var(--coffee-950);
+      color: white;
+      padding: 70px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 50px;
+      padding-bottom: 55px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    footer .logo {
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .footer-desc {
+      color: rgba(255,255,255,.52);
+      font-size: .8rem;
+      max-width: 320px;
+    }
+
+    .footer-title {
+      font-size: .85rem;
+      margin-bottom: 17px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,.52);
+      font-size: .78rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(3px);
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.7);
+      transition: var(--transition);
+    }
+
+    .social:hover {
+      background: var(--coffee-500);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 23px;
+      color: rgba(255,255,255,.4);
+      font-size: .7rem;
+    }
+
+    /* =========================================================
+       CART SIDEBAR
+    ========================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(3px);
+      z-index: 1090;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      z-index: 1100;
+      top: 0;
+      right: 0;
+      width: min(430px, 100%);
+      height: 100vh;
+      background: var(--cream);
+      box-shadow: -20px 0 70px rgba(0,0,0,.18);
+      transform: translateX(100%);
+      transition: transform .45s cubic-bezier(.2,.8,.2,1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.active {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+    }
+
+    .cart-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .cart-empty {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--text-light);
+    }
+
+    .cart-empty i {
+      font-size: 3rem;
+      opacity: .3;
+      margin-bottom: 15px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 13px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-image {
+      width: 70px;
+      height: 70px;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .cart-item-image img {
+      height: 100%;
+    }
+
+    .cart-item-info h4 {
+      font-size: .85rem;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream-dark);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .quantity button {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--text);
+      font-size: .7rem;
+    }
+
+    .quantity span {
+      font-size: .72rem;
+      font-weight: 800;
+      min-width: 13px;
+      text-align: center;
+    }
+
+    .remove-item {
+      background: transparent;
+      color: #bb5445;
+      font-size: .7rem;
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .cart-total span {
+      color: var(--text-light);
+      font-size: .8rem;
+    }
+
+    .cart-total strong {
+      font-size: 1.1rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+    }
+
+    /* =========================================================
+       MODAL
+    ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: min(850px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      transform: scale(.92) translateY(20px);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 40px;
+      height: 40px;
+      z-index: 3;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      color: #222;
+    }
+
+    .modal-product {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+    }
+
+    .modal-image {
+      min-height: 470px;
+    }
+
+    .modal-image img {
+      height: 100%;
+      min-height: 470px;
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    }
+
+    .modal-content {
+      padding: 55px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-category {
+      color: var(--coffee-600);
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2.6rem;
+      line-height: 1.05;
+      margin-bottom: 15px;
+    }
+
+    .modal-description {
+      color: var(--text-light);
+      font-size: .9rem;
+      margin: 15px 0 25px;
+    }
+
+    .modal-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    /* =========================================================
+       TOAST
+    ========================================================= */
+    .toast-container {
+      position: fixed;
+      z-index: 2000;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .toast {
+      min-width: 280px;
+      max-width: 360px;
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      animation: toastIn .45s ease forwards;
+    }
+
+    .toast.success i {
+      color: var(--green);
+    }
+
+    .toast.error i {
+      color: #c44e40;
+    }
+
+    .toast i {
+      font-size: 1.05rem;
+    }
+
+    .toast-message {
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .toast.hide {
+      animation: toastOut .35s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes toastOut {
+      to {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+    }
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 45px;
+      height: 45px;
+      z-index: 900;
+      border-radius: 50%;
+      background: var(--coffee-700);
+      color: white;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: var(--transition);
+    }
+
+    .back-top.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-45px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(45px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1050px) {
+      .nav-menu {
+        gap: 17px;
+      }
+
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .locations-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .section {
+        padding: 80px 0;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 72px;
+        left: 20px;
+        right: 20px;
+        padding: 25px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        border-radius: 20px;
+        display: grid;
+        gap: 17px;
+        transform: translateY(-15px);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-link::after {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding-top: 130px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin-inline: auto;
+      }
+
+      .hero-desc {
+        margin-inline: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 450px;
+      }
+
+      .hero-note {
+        right: 3%;
+        bottom: 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2)::after {
+        display: none;
+      }
+
+      .stat:nth-child(1),
+      .stat:nth-child(2) {
+        border-bottom: 1px solid rgba(255,255,255,.1);
+        padding-bottom: 25px;
+      }
+
+      .menu-header {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .filter-buttons {
+        justify-content: flex-start;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .about-image {
+        max-width: 600px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-product {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-image,
+      .modal-image img {
+        min-height: 280px;
+        height: 280px;
+      }
+
+      .modal-image img {
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+      }
+
+      .logo-icon {
+        width: 37px;
+        height: 37px;
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 15vw, 4.5rem);
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .coffee-cup {
+        width: 75%;
+      }
+
+      .hero-circle {
+        width: 82%;
+      }
+
+      .stats {
+        padding: 28px 0;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 290px;
+      }
+
+      .promo-card {
+        min-height: 500px;
+        padding: 35px 25px;
+        align-items: end;
+      }
+
+      .promo-circle {
+        width: 350px;
+        height: 350px;
+        right: -180px;
+        top: -120px;
+      }
+
+      .about-image-main {
+        height: 420px;
+      }
+
+      .about-badge {
+        right: -5px;
+        bottom: 20px;
+        width: 115px;
+        height: 115px;
+      }
+
+      .features-grid,
+      .locations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-card {
+        padding: 35px 20px;
+      }
+
+      .newsletter {
+        padding: 65px 0;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
+      .newsletter-form input {
+        height: 52px;
+        background: rgba(255,255,255,.09);
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 999px;
+      }
+
+      .newsletter-form .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .modal-content {
+        padding: 35px 25px;
+      }
+
+      .modal-title {
+        font-size: 2.1rem;
+      }
+
+      .toast-container {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+
+      .toast {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .back-top {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       HEADER / NAVBAR
+  ======================================================== -->
+  <header id="header">
+    <div class="container navbar">
+
+      <a href="#home" class="logo">
+        <span class="logo-icon">
+          <i class="fa-solid fa-mug-hot"></i>
+        </span>
+        Kopi Kenangan
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">Tentang Kami</a>
+        <a href="#promo" class="nav-link">Promo</a>
+        <a href="#locations" class="nav-link">Lokasi</a>
+      </nav>
+
+      <div class="nav-actions">
+
+        <!-- Dark Mode -->
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Cart -->
+        <button class="icon-btn" id="cartBtn" aria-label="Keranjang">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <a href="#menu" class="btn btn-primary">
+          Pesan Sekarang
+        </a>
+
+        <!-- Mobile Menu -->
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal-left">
+
+          <div class="eyebrow">
+            <i class="fa-solid fa-seedling"></i>
+            Kopi Indonesia, dibuat dengan cerita
+          </div>
+
+          <h1 class="hero-title">
+            Secangkir <span>Kenangan,</span><br>
+            Untuk Setiap Momen.
+          </h1>
+
+          <p class="hero-desc">
+            Nikmati kopi berkualitas dengan rasa yang menemani
+            setiap cerita. Dari pagi yang sibuk hingga sore yang santai,
+            selalu ada Kenangan untukmu.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">
+              Lihat Menu
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+              Cerita Kami
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual reveal-right" id="heroVisual">
+
+          <div class="hero-circle"></div>
+
+          <div class="bean bean-1"></div>
+          <div class="bean bean-2"></div>
+          <div class="bean bean-3"></div>
+          <div class="bean bean-4"></div>
+
+          <!-- Coffee image -->
+          <img
+            class="coffee-cup"
+            id="coffeeCup"
+            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=90"
+            alt="Secangkir kopi premium"
+          >
+
+          <div class="hero-note">
+            <div class="hero-note-icon">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div>
+              <strong>100% Biji Pilihan</strong>
+              <small>Freshly roasted</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         STATS
+    ====================================================== -->
+    <section class="stats">
+      <div class="container stats-grid">
+
+        <div class="stat reveal">
+          <div class="stat-number" data-target="100" data-suffix="+">0</div>
+          <div class="stat-label">Outlet</div>
+        </div>
+
+        <div class="stat reveal">
+          <div class="stat-number" data-target="1" data-suffix="M+">0</div>
+          <div class="stat-label">Cup Terjual</div>
+        </div>
+
+        <div class="stat reveal">
+          <div class="stat-number" data-target="4.9" data-decimal="1" data-suffix="/5">0</div>
+          <div class="stat-label">Rating Pelanggan</div>
+        </div>
+
+        <div class="stat reveal">
+          <div class="stat-number" data-target="100" data-suffix="%">0</div>
+          <div class="stat-label">Biji Kopi Pilihan</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MENU FAVORIT
+    ====================================================== -->
+    <section class="section menu-section" id="menu">
+
+      <div class="container">
+
+        <div class="menu-header reveal">
+
+          <div>
+            <div class="section-label">Pilihan Favorit</div>
+
+            <h2 class="section-title">
+              Menu Favorit Kami.
+            </h2>
+
+            <p class="section-desc">
+              Dibuat dari bahan berkualitas untuk menemani
+              setiap momenmu.
+            </p>
+          </div>
+
+          <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-filter="all">
+              Semua
+            </button>
+
+            <button class="filter-btn" data-filter="coffee">
+              Coffee
+            </button>
+
+            <button class="filter-btn" data-filter="non-coffee">
+              Non-Coffee
+            </button>
+
+            <button class="filter-btn" data-filter="signature">
+              Signature
+            </button>
+          </div>
+
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Products rendered by JavaScript -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PROMO
+    ====================================================== -->
+    <section class="promo-section" id="promo">
+
+      <div class="container">
+
+        <div class="promo-card reveal">
+
+          <div class="promo-circle"></div>
+
+          <div class="promo-content">
+
+            <span class="promo-label">
+              SPECIAL WEEKEND
+            </span>
+
+            <h2 class="promo-title">
+              BUY 1<br>
+              GET 1
+            </h2>
+
+            <p class="promo-desc">
+              Weekend lebih seru dengan kopi favoritmu.
+              Beli satu minuman pilihan, dapatkan satu lagi gratis.
+            </p>
+
+            <div class="countdown">
+
+              <div class="time-box">
+                <strong id="days">00</strong>
+                <span>Hari</span>
+              </div>
+
+              <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>Jam</span>
+              </div>
+
+              <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>Menit</span>
+              </div>
+
+              <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>Detik</span>
+              </div>
+
+            </div>
+
+            <button class="btn btn-light" id="claimPromo">
+              Klaim Promo
+              <i class="fa-solid fa-ticket"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+    <section class="section" id="about">
+
+      <div class="container about-grid">
+
+        <div class="about-image reveal-left">
+
+          <div class="about-image-main">
+            <img
+              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85"
+              alt="Interior coffee shop"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="about-badge">
+            <div>
+              <strong>Made with</strong>
+              <br>
+              <span>Kenangan ☕</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="about-content reveal-right">
+
+          <div class="section-label">
+            Tentang Kami
+          </div>
+
+          <h2 class="section-title">
+            Lebih dari<br>
+            sekadar kopi.
+          </h2>
+
+          <p class="about-text">
+            Kopi Kenangan hadir untuk membuat kopi berkualitas
+            terasa lebih dekat dengan kehidupan sehari-hari.
+            Kami memilih biji kopi terbaik, meraciknya dengan
+            penuh perhatian, lalu menyajikannya untuk menemani
+            cerita kecil maupun besar dalam hidupmu.
+          </p>
+
+          <ul class="about-list">
+
+            <li>
+              <span class="check">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              Biji kopi pilihan dari Indonesia
+            </li>
+
+            <li>
+              <span class="check">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              Diproses dan diseduh fresh setiap hari
+            </li>
+
+            <li>
+              <span class="check">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              Rasa premium dengan harga bersahabat
+            </li>
+
+          </ul>
+
+          <a href="#locations" class="btn btn-primary">
+            Temukan Outlet
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         FEATURES
+    ====================================================== -->
+    <section class="section features-section">
+
+      <div class="container">
+
+        <div class="text-center reveal">
+
+          <div class="section-label">
+            Kenapa Kami?
+          </div>
+
+          <h2 class="section-title">
+            Dibuat untuk menemani harimu.
+          </h2>
+
+          <p class="section-desc">
+            Karena kopi yang baik bukan cuma soal rasa,
+            tapi juga tentang pengalaman.
+          </p>
+
+        </div>
+
+        <div class="features-grid">
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3>Biji Kopi Berkualitas</h3>
+            <p>
+              Menggunakan biji kopi pilihan dengan karakter
+              rasa yang kaya dan aroma yang khas.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <h3>Freshly Brewed</h3>
+            <p>
+              Setiap minuman dibuat fresh agar rasa dan
+              aromanya tetap maksimal.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h3>Harga Bersahabat</h3>
+            <p>
+              Kopi berkualitas tidak harus mahal. Nikmati
+              rasa premium dengan harga yang nyaman.
+            </p>
+          </div>
+
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <h3>Mudah Dipesan</h3>
+            <p>
+              Pilih menu favoritmu, masukkan ke keranjang,
+              dan pesan dengan mudah.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         TESTIMONIAL
+    ====================================================== -->
+    <section class="section testimonial-section">
+
+      <div class="container">
+
+        <div class="text-center reveal">
+
+          <div class="section-label">
+            Kata Mereka
+          </div>
+
+          <h2 class="section-title">
+            Cerita dari secangkir kopi.
+          </h2>
+
+        </div>
+
+        <div class="testimonial-wrap">
+
+          <div class="testimonial-card active">
+
+            <div class="quote-icon">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+
+            <div class="testimonial-stars">
+              ★★★★★
+            </div>
+
+            <p class="testimonial-comment">
+              “Kopinya enak banget. Latte-nya creamy,
+              nggak terlalu manis, dan cocok banget
+              buat nemenin kerja.”
+            </p>
+
+            <div class="testimonial-user">
+
+              <img
+                class="avatar"
+                src="https://i.pravatar.cc/100?img=47"
+                alt="Alya"
+              >
+
+              <div class="user-info">
+                <strong>Alya Putri</strong>
+                <span>Jakarta</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="testimonial-card">
+
+            <div class="quote-icon">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+
+            <div class="testimonial-stars">
+              ★★★★★
+            </div>
+
+            <p class="testimonial-comment">
+              “Kopi Kenangan Mantan jadi salah satu menu
+              wajib kalau lagi mampir. Rasanya konsisten
+              dan selalu bikin mood naik.”
+            </p>
+
+            <div class="testimonial-user">
+
+              <img
+                class="avatar"
+                src="https://i.pravatar.cc/100?img=12"
+                alt="Raka"
+              >
+
+              <div class="user-info">
+                <strong>Raka Pratama</strong>
+                <span>Bandung</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="testimonial-card">
+
+            <div class="quote-icon">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+
+            <div class="testimonial-stars">
+              ★★★★★
+            </div>
+
+            <p class="testimonial-comment">
+              “Tempatnya nyaman, kopinya enak,
+              dan harganya masih masuk akal.
+              Perfect buat nongkrong sore.”
+            </p>
+
+            <div class="testimonial-user">
+
+              <img
+                class="avatar"
+                src="https://i.pravatar.cc/100?img=32"
+                alt="Dimas"
+              >
+
+              <div class="user-info">
+                <strong>Dimas Ardi</strong>
+                <span>Bekasi</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="testimonial-card">
+
+            <div class="quote-icon">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+
+            <div class="testimonial-stars">
+              ★★★★★
+            </div>
+
+            <p class="testimonial-comment">
+              “Matcha Latte-nya surprisingly enak!
+              Teksturnya creamy dan rasanya pas.
+              Bakal repeat order.”
+            </p>
+
+            <div class="testimonial-user">
+
+              <img
+                class="avatar"
+                src="https://i.pravatar.cc/100?img=5"
+                alt="Nadia"
+              >
+
+              <div class="user-info">
+                <strong>Nadia Salsabila</strong>
+                <span>Karawang</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="carousel-controls">
+
+            <button class="carousel-btn" id="prevTestimonial">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <button class="carousel-btn" id="nextTestimonial">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         LOCATIONS
+    ====================================================== -->
+    <section class="section locations-section" id="locations">
+
+      <div class="container">
+
+        <div class="text-center reveal">
+
+          <div class="section-label">
+            Temukan Kami
+          </div>
+
+          <h2 class="section-title">
+            Kopi Kenangan Terdekat.
+          </h2>
+
+          <p class="section-desc">
+            Selalu ada secangkir Kenangan yang menunggumu.
+          </p>
+
+        </div>
+
+        <div class="locations-grid">
+
+          <div class="location-card reveal">
+            <div class="location-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <h3>Jakarta</h3>
+
+            <p>
+              Jl. Sudirman No. 21
+            </p>
+
+            <p>
+              Buka setiap hari · 07.00–22.00
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jakarta"
+              target="_blank"
+              rel="noopener"
+              class="location-link"
+            >
+              Lihat Lokasi
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+
+          <div class="location-card reveal">
+            <div class="location-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <h3>Bandung</h3>
+
+            <p>
+              Jl. Braga No. 18
+            </p>
+
+            <p>
+              Buka setiap hari · 07.00–22.00
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Bandung"
+              target="_blank"
+              rel="noopener"
+              class="location-link"
+            >
+              Lihat Lokasi
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+
+          <div class="location-card reveal">
+            <div class="location-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <h3>Bekasi</h3>
+
+            <p>
+              Jl. Ahmad Yani No. 88
+            </p>
+
+            <p>
+              Buka setiap hari · 07.00–22.00
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Bekasi"
+              target="_blank"
+              rel="noopener"
+              class="location-link"
+            >
+              Lihat Lokasi
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+
+          <div class="location-card reveal">
+            <div class="location-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <h3>Karawang</h3>
+
+            <p>
+              Jl. Tuparev No. 35
+            </p>
+
+            <p>
+              Buka setiap hari · 07.00–22.00
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Karawang"
+              target="_blank"
+              rel="noopener"
+              class="location-link"
+            >
+              Lihat Lokasi
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         NEWSLETTER
+    ====================================================== -->
+    <section class="newsletter">
+
+      <div class="container">
+
+        <div class="newsletter-card reveal">
+
+          <div class="newsletter-content">
+
+            <div class="section-label">
+              Stay Connected
+            </div>
+
+            <h2 class="section-title">
+              Dapatkan cerita<br>
+              dan promo terbaru.
+            </h2>
+
+            <p class="section-desc">
+              Jangan sampai ketinggalan promo dan cerita
+              terbaru dari Kopi Kenangan.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm">
+
+              <input
+                type="email"
+                id="emailInput"
+                placeholder="Masukkan email kamu..."
+                autocomplete="email"
+                required
+              >
+
+              <button type="submit" class="btn btn-light">
+                Berlangganan
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =======================================================
+       FOOTER
+  ======================================================== -->
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+
+          <a href="#home" class="logo">
+            <span class="logo-icon">
+              <i class="fa-solid fa-mug-hot"></i>
+            </span>
+            Kopi Kenangan
+          </a>
+
+          <p class="footer-desc">
+            Secangkir kopi untuk setiap cerita.
+            Dibuat dengan bahan pilihan dan hati.
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="footer-title">
+            Quick Links
+          </h3>
+
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#promo">Promo</a></li>
+          </ul>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="footer-title">
+            Bantuan
+          </h3>
+
+          <ul class="footer-links">
+            <li><a href="#locations">Lokasi Outlet</a></li>
+            <li><a href="#menu">Pesan Kopi</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+          </ul>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="footer-title">
+            Follow Us
+          </h3>
+
+          <div class="socials">
+
+            <a href="#" class="social" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#" class="social" aria-label="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+            <a href="#" class="social" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#" class="social" aria-label="X">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        <span>
+          © 2026 Kopi Kenangan. Semua hak dilindungi.
+        </span>
+
+        <span>
+          Crafted with ☕ & ❤️
+        </span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =======================================================
+       CART OVERLAY
+  ======================================================== -->
+  <div class="overlay" id="cartOverlay"></div>
+
+
+  <!-- =======================================================
+       SHOPPING CART SIDEBAR
+  ======================================================== -->
+  <aside class="cart-sidebar" id="cartSidebar">
+
+    <div class="cart-header">
+
+      <h2>
+        Keranjang
+      </h2>
+
+      <button class="cart-close" id="cartClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+    </div>
+
+
+    <div class="cart-items" id="cartItems">
+
+      <div class="cart-empty">
+
+        <div>
+          <i class="fa-solid fa-mug-hot"></i>
+
+          <p>
+            Keranjang masih kosong.
+          </p>
+
+          <small>
+            Yuk pilih kopi favoritmu!
+          </small>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="cart-footer">
+
+      <div class="cart-total">
+
+        <span>
+          Total
+        </span>
+
+        <strong id="cartTotal">
+          Rp0
+        </strong>
+
+      </div>
+
+      <button class="btn btn-primary checkout-btn" id="checkoutBtn">
+        Checkout
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =======================================================
+       PRODUCT MODAL
+  ======================================================== -->
+  <div class="modal-overlay" id="productModal">
+
+    <div class="modal">
+
+      <button class="modal-close" id="modalClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-product">
+
+        <div class="modal-image">
+          <img id="modalImage" src="" alt="">
+        </div>
+
+        <div class="modal-content">
+
+          <div class="modal-category" id="modalCategory">
+            Signature
+          </div>
+
+          <h2 class="modal-title" id="modalTitle">
+            Product
+          </h2>
+
+          <div class="rating">
+            ★★★★★
+            <span>4.9</span>
+          </div>
+
+          <p class="modal-description" id="modalDescription">
+            Product description.
+          </p>
+
+          <div class="modal-price" id="modalPrice">
+            Rp0
+          </div>
+
+          <button class="btn btn-primary" id="modalAddBtn">
+            Tambah ke Keranjang
+            <i class="fa-solid fa-bag-shopping"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =======================================================
+       TOAST CONTAINER
+  ======================================================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+
+  <!-- =======================================================
+       BACK TO TOP
+  ======================================================== -->
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+  ======================================================== -->
+  <script>
+
+    /* =======================================================
+       PRODUCT DATA
+    ======================================================== */
+
+    const products = [
+      {
+        id: 1,
+        name: "Kopi Kenangan Mantan",
+        category: "signature",
+        price: 18000,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85",
+        description: "Kopi susu creamy dengan perpaduan espresso dan gula aren yang manisnya pas."
+      },
+
+      {
+        id: 2,
+        name: "Americano",
+        category: "coffee",
+        price: 16000,
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=900&q=85",
+        description: "Espresso pilihan dengan air panas yang menghasilkan rasa kopi clean dan bold."
+      },
+
+      {
+        id: 3,
+        name: "Latte",
+        category: "coffee",
+        price: 22000,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85",
+        description: "Espresso lembut berpadu dengan steamed milk untuk rasa creamy dan balanced."
+      },
+
+      {
+        id: 4,
+        name: "Caramel Macchiato",
+        category: "signature",
+        price: 26000,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=900&q=85",
+        description: "Kopi creamy dengan sentuhan caramel yang memberikan rasa manis dan aromatik."
+      },
+
+      {
+        id: 5,
+        name: "Matcha Latte",
+        category: "non-coffee",
+        price: 24000,
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85",
+        description: "Matcha premium yang earthy dan creamy, cocok untuk kamu yang tidak ingin kopi."
+      },
+
+      {
+        id: 6,
+        name: "Chocolate Creamy",
+        category: "non-coffee",
+        price: 23000,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85",
+        description: "Cokelat creamy dengan rasa rich dan lembut yang cocok untuk segala suasana."
+      }
+    ];
+
+
+    /* =======================================================
+       DOM ELEMENTS
+    ======================================================== */
+
+    const productsGrid = document.getElementById("productsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    const cartBtn = document.getElementById("cartBtn");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartClose = document.getElementById("cartClose");
+
+    const cartItems = document.getElementById("cartItems");
+    const cartBadge = document.getElementById("cartBadge");
+    const cartTotal = document.getElementById("cartTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    const toastContainer = document.getElementById("toastContainer");
+
+    const productModal = document.getElementById("productModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalAddBtn = document.getElementById("modalAddBtn");
+
+    let cart = JSON.parse(localStorage.getItem("kopiKenanganCart")) || [];
+
+    let currentModalProduct = null;
+
+
+    /* =======================================================
+       FORMAT RUPIAH
+    ======================================================== */
+
+    function formatRupiah(number) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(number);
+    }
+
+
+    /* =======================================================
+       PRODUCT RENDER
+    ======================================================== */
+
+    function renderProducts(filter = "all") {
+
+      productsGrid.innerHTML = "";
+
+      const filteredProducts =
+        filter === "all"
+          ? products
+          : products.filter(product => product.category === filter);
+
+      filteredProducts.forEach((product, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "product-card";
+
+        card.style.animationDelay = `${index * 70}ms`;
+
+        card.innerHTML = `
+          <div class="product-image">
+
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              loading="lazy"
+            >
+
+            <span class="product-tag">
+              ${categoryName(product.category)}
+            </span>
+
+          </div>
+
+          <div class="product-info">
+
+            <div class="product-top">
+
+              <h3 class="product-name">
+                ${product.name}
+              </h3>
+
+              <div class="rating">
+                ★ ${product.rating}
+              </div>
+
+            </div>
+
+            <p class="product-desc">
+              ${product.description}
+            </p>
+
+            <div class="product-bottom">
+
+              <span class="price">
+                ${formatRupiah(product.price)}
+              </span>
+
+              <button
+                class="add-btn"
+                onclick="addToCart(${product.id})"
+                aria-label="Tambah ${product.name}"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+        /*
+          Klik card untuk membuka detail.
+          Tombol tambah tetap berfungsi normal.
+        */
+        card.addEventListener("click", function(event) {
+
+          if (event.target.closest(".add-btn")) {
+            return;
+          }
+
+          openProductModal(product.id);
+
+        });
+
+        productsGrid.appendChild(card);
+      });
+    }
+
+
+    function categoryName(category) {
+
+      const names = {
+        coffee: "Coffee",
+        "non-coffee": "Non-Coffee",
+        signature: "Signature"
+      };
+
+      return names[category] || "Menu";
+    }
+
+
+    renderProducts();
+
+
+    /* =======================================================
+       FILTER MENU
+    ======================================================== */
+
+    filterButtons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn =>
+          btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        renderProducts(button.dataset.filter);
+
+      });
+
+    });
+
+
+    /* =======================================================
+       CART FUNCTIONS
+    ======================================================== */
+
+    function saveCart() {
+
+      localStorage.setItem(
+        "kopiKenanganCart",
+        JSON.stringify(cart)
+      );
+
+    }
+
+
+    function addToCart(productId) {
+
+      const product = products.find(
+        item => item.id === productId
+      );
+
+      if (!product) return;
+
+      const existing = cart.find(
+        item => item.id === productId
+      );
+
+      if (existing) {
+
+        existing.quantity += 1;
+
+      } else {
+
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          quantity: 1
+        });
+
+      }
+
+      saveCart();
+
+      renderCart();
+
+      showToast(
+        `${product.name} ditambahkan ke keranjang.`,
+        "success"
+      );
+
+    }
+
+
+    function decreaseQuantity(productId) {
+
+      const item = cart.find(
+        product => product.id === productId
+      );
+
+      if (!item) return;
+
+      item.quantity -= 1;
+
+      if (item.quantity <= 0) {
+
+        cart = cart.filter(
+          product => product.id !== productId
+        );
+
+      }
+
+      saveCart();
+
+      renderCart();
+
+    }
+
+
+    function increaseQuantity(productId) {
+
+      const item = cart.find(
+        product => product.id === productId
+      );
+
+      if (!item) return;
+
+      item.quantity += 1;
+
+      saveCart();
+
+      renderCart();
+
+    }
+
+
+    function removeFromCart(productId) {
+
+      cart = cart.filter(
+        product => product.id !== productId
+      );
+
+      saveCart();
+
+      renderCart();
+
+      showToast(
+        "Produk dihapus dari keranjang.",
+        "success"
+      );
+
+    }
+
+
+    function renderCart() {
+
+      if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+
+            <div>
+              <i class="fa-solid fa-mug-hot"></i>
+
+              <p>
+                Keranjang masih kosong.
+              </p>
+
+              <small>
+                Yuk pilih kopi favoritmu!
+              </small>
+            </div>
+
+          </div>
+        `;
+
+      } else {
+
+        cartItems.innerHTML = "";
+
+        cart.forEach(item => {
+
+          const element = document.createElement("div");
+
+          element.className = "cart-item";
+
+          element.innerHTML = `
+            <div class="cart-item-image">
+
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+              >
+
+            </div>
+
+            <div class="cart-item-info">
+
+              <h4>
+                ${item.name}
+              </h4>
+
+              <div class="cart-item-price">
+                ${formatRupiah(item.price)}
+              </div>
+
+              <div class="cart-item-actions">
+
+                <div class="quantity">
+
+                  <button
+                    onclick="decreaseQuantity(${item.id})"
+                    aria-label="Kurangi"
+                  >
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+
+                  <span>
+                    ${item.quantity}
+                  </span>
+
+                  <button
+                    onclick="increaseQuantity(${item.id})"
+                    aria-label="Tambah"
+                  >
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+
+                </div>
+
+                <button
+                  class="remove-item"
+                  onclick="removeFromCart(${item.id})"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                  Hapus
+                </button>
+
+              </div>
+
+            </div>
+          `;
+
+          cartItems.appendChild(element);
+
+        });
+
+      }
+
+      updateCartSummary();
+
+    }
+
+
+    function updateCartSummary() {
+
+      const totalQuantity = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+      );
+
+      const totalPrice = cart.reduce(
+        (total, item) =>
+          total + (item.price * item.quantity),
+        0
+      );
+
+      cartBadge.textContent = totalQuantity;
+
+      cartTotal.textContent = formatRupiah(totalPrice);
+
+    }
+
+
+    renderCart();
+
+
+    /* =======================================================
+       CART OPEN / CLOSE
+    ======================================================== */
+
+    function openCart() {
+
+      cartSidebar.classList.add("active");
+      cartOverlay.classList.add("active");
+      document.body.classList.add("cart-open");
+
+    }
+
+
+    function closeCart() {
+
+      cartSidebar.classList.remove("active");
+      cartOverlay.classList.remove("active");
+      document.body.classList.remove("cart-open");
+
+    }
+
+
+    cartBtn.addEventListener("click", openCart);
+
+    cartClose.addEventListener("click", closeCart);
+
+    cartOverlay.addEventListener("click", closeCart);
+
+
+    /* =======================================================
+       PRODUCT MODAL
+    ======================================================== */
+
+    function openProductModal(productId) {
+
+      const product = products.find(
+        item => item.id === productId
+      );
+
+      if (!product) return;
+
+      currentModalProduct = product;
+
+      modalImage.src = product.image;
+      modalImage.alt = product.name;
+
+      modalTitle.textContent = product.name;
+
+      modalCategory.textContent =
+        categoryName(product.category);
+
+      modalDescription.textContent =
+        product.description;
+
+      modalPrice.textContent =
+        formatRupiah(product.price);
+
+      productModal.classList.add("active");
+
+      document.body.style.overflow = "hidden";
+
+    }
+
+
+    function closeProductModal() {
+
+      productModal.classList.remove("active");
+
+      if (!cartSidebar.classList.contains("active")) {
+        document.body.style.overflow = "";
+      }
+
+    }
+
+
+    modalClose.addEventListener(
+      "click",
+      closeProductModal
+    );
+
+
+    productModal.addEventListener("click", event => {
+
+      if (event.target === productModal) {
+        closeProductModal();
+      }
+
+    });
+
+
+    modalAddBtn.addEventListener("click", () => {
+
+      if (!currentModalProduct) return;
+
+      addToCart(currentModalProduct.id);
+
+      closeProductModal();
+
+      openCart();
+
+    });
+
+
+    /* =======================================================
+       TOAST NOTIFICATION
+    ======================================================== */
+
+    function showToast(message, type = "success") {
+
+      const toast = document.createElement("div");
+
+      toast.className = `toast ${type}`;
+
+      const icon =
+        type === "success"
+          ? "fa-circle-check"
+          : "fa-circle-exclamation";
+
+      toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+
+        <span class="toast-message">
+          ${message}
+        </span>
+      `;
+
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+
+        toast.classList.add("hide");
+
+        setTimeout(() => {
+          toast.remove();
+        }, 350);
+
+      }, 3000);
+
+    }
+
+
+    /* =======================================================
+       CHECKOUT
+    ======================================================== */
+
+    checkoutBtn.addEventListener("click", () => {
+
+      if (cart.length === 0) {
+
+        showToast(
+          "Keranjang kamu masih kosong.",
+          "error"
+        );
+
+        return;
+
+      }
+
+      cart = [];
+
+      saveCart();
+
+      renderCart();
+
+      closeCart();
+
+      showToast(
+        "Pesanan kamu berhasil dibuat! ☕",
+        "success"
+      );
+
+    });
+
+
+    /* =======================================================
+       NAVBAR SCROLL EFFECT
+    ======================================================== */
+
+    const header = document.getElementById("header");
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+
+      if (window.scrollY > 50) {
+
+        header.classList.add("scrolled");
+        backTop.classList.add("active");
+
+      } else {
+
+        header.classList.remove("scrolled");
+        backTop.classList.remove("active");
+
+      }
+
+    });
+
+
+    /* =======================================================
+       MOBILE NAVIGATION
+    ======================================================== */
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navMenu =
+      document.getElementById("navMenu");
+
+
+    menuToggle.addEventListener("click", () => {
+
+      navMenu.classList.toggle("active");
+
+      const icon =
+        menuToggle.querySelector("i");
+
+      if (navMenu.classList.contains("active")) {
+
+        icon.classList.remove("fa-bars");
+        icon.classList.add("fa-xmark");
+
+      } else {
+
+        icon.classList.remove("fa-xmark");
+        icon.classList.add("fa-bars");
+
+      }
+
+    });
+
+
+    document.querySelectorAll(".nav-link")
+      .forEach(link => {
+
+        link.addEventListener("click", () => {
+
+          navMenu.classList.remove("active");
+
+          const icon =
+            menuToggle.querySelector("i");
+
+          icon.classList.remove("fa-xmark");
+          icon.classList.add("fa-bars");
+
+        });
+
+      });
+
+
+    /* =======================================================
+       DARK / LIGHT MODE
+    ======================================================== */
+
+    const themeToggle =
+      document.getElementById("themeToggle");
+
+
+    const savedTheme =
+      localStorage.getItem("kopiKenanganTheme");
+
+
+    if (savedTheme === "dark") {
+
+      document.body.classList.add("dark");
+
+      themeToggle.innerHTML =
+        '<i class="fa-solid fa-sun"></i>';
+
+    }
+
+
+    themeToggle.addEventListener("click", () => {
+
+      document.body.classList.toggle("dark");
+
+      const isDark =
+        document.body.classList.contains("dark");
+
+      localStorage.setItem(
+        "kopiKenanganTheme",
+        isDark ? "dark" : "light"
+      );
+
+      themeToggle.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+
+      showToast(
+        isDark
+          ? "Dark mode aktif."
+          : "Light mode aktif.",
+        "success"
+      );
+
+    });
+
+
+    /* =======================================================
+       SMOOTH SCROLL
+    ======================================================== */
+
+    document.querySelectorAll('a[href^="#"]')
+      .forEach(anchor => {
+
+        anchor.addEventListener("click", function(event) {
+
+          const target =
+            document.querySelector(this.getAttribute("href"));
+
+          if (!target) return;
+
+          event.preventDefault();
+
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+        });
+
+      });
+
+
+    /* =======================================================
+       HERO PARALLAX
+    ======================================================== */
+
+    const heroVisual =
+      document.getElementById("heroVisual");
+
+    const coffeeCup =
+      document.getElementById("coffeeCup");
+
+
+    window.addEventListener("mousemove", event => {
+
+      if (window.innerWidth <= 800) return;
+
+      const x =
+        (event.clientX / window.innerWidth - .5);
+
+      const y =
+        (event.clientY / window.innerHeight - .5);
+
+      coffeeCup.style.transform =
+        `translate(${x * 10}px, ${y * 10}px) rotate(${x * 2}deg)`;
+
+    });
+
+
+    /* =======================================================
+       ANIMATED COUNTERS
+    ======================================================== */
+
+    const counterElements =
+      document.querySelectorAll(".stat-number");
+
+    let countersStarted = false;
+
+
+    function animateCounters() {
+
+      if (countersStarted) return;
+
+      countersStarted = true;
+
+      counterElements.forEach(counter => {
+
+        const target =
+          parseFloat(counter.dataset.target);
+
+        const decimal =
+          parseInt(counter.dataset.decimal || "0");
+
+        const suffix =
+          counter.dataset.suffix || "";
+
+        const duration = 1600;
+
+        const startTime = performance.now();
+
+
+        function updateCounter(currentTime) {
+
+          const progress =
+            Math.min(
+              (currentTime - startTime) / duration,
+              1
+            );
+
+          const eased =
+            1 - Math.pow(1 - progress, 3);
+
+          const current =
+            target * eased;
+
+          counter.textContent =
+            current.toFixed(decimal) + suffix;
+
+
+          if (progress < 1) {
+
+            requestAnimationFrame(updateCounter);
+
+          } else {
+
+            counter.textContent =
+              target.toFixed(decimal) + suffix;
+
+          }
+
+        }
+
+
+        requestAnimationFrame(updateCounter);
+
+      });
+
+    }
+
+
+    /* =======================================================
+       INTERSECTION OBSERVER
+    ======================================================== */
+
+    const observer =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              if (
+                entry.target.classList.contains("stats")
+                ||
+                entry.target.closest(".stats")
+              ) {
+                animateCounters();
+              }
+
+            }
+
+          });
+
+        },
+        {
+          threshold: .12
+        }
+      );
+
+
+    document
+      .querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right"
+      )
+      .forEach(element => {
+        observer.observe(element);
+      });
+
+
+    /*
+      Observer khusus untuk stats.
+    */
+
+    const statsSection =
+      document.querySelector(".stats");
+
+
+    const statsObserver =
+      new IntersectionObserver(entries => {
+
+        if (entries[0].isIntersecting) {
+
+          animateCounters();
+
+          statsObserver.disconnect();
+
+        }
+
+      }, {
+        threshold: .3
+      });
+
+
+    statsObserver.observe(statsSection);
+
+
+    /* =======================================================
+       COUNTDOWN PROMO
+    ======================================================== */
+
+    function getPromoTarget() {
+
+      const saved =
+        localStorage.getItem("kopiKenanganPromoEnd");
+
+      if (saved) {
+
+        const savedDate =
+          new Date(parseInt(saved));
+
+        if (savedDate > new Date()) {
+          return savedDate;
+        }
+
+      }
+
+      /*
+        Promo dibuat berakhir 3 hari dari saat
+        user pertama kali membuka halaman.
+      */
+
+      const target =
+        new Date();
+
+      target.setDate(
+        target.getDate() + 3
+      );
+
+      target.setHours(23, 59, 59, 999);
+
+      localStorage.setItem(
+        "kopiKenanganPromoEnd",
+        target.getTime()
+      );
+
+      return target;
+
+    }
+
+
+    const promoEnd =
+      getPromoTarget();
+
+
+    function updateCountdown() {
+
+      const now = new Date();
+
+      const difference =
+        promoEnd - now;
+
+
+      if (difference <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        return;
+
+      }
+
+
+      const days =
+        Math.floor(
+          difference / (1000 * 60 * 60 * 24)
+        );
+
+      const hours =
+        Math.floor(
+          (difference / (1000 * 60 * 60)) % 24
+        );
+
+      const minutes =
+        Math.floor(
+          (difference / (1000 * 60)) % 60
+        );
+
+      const seconds =
+        Math.floor(
+          (difference / 1000) % 60
+        );
+
+
+      document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+    }
+
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+
+    /* =======================================================
+       CLAIM PROMO
+    ======================================================== */
+
+    document
+      .getElementById("claimPromo")
+      .addEventListener("click", () => {
+
+        showToast(
+          "Promo BUY 1 GET 1 berhasil diklaim! ☕",
+          "success"
+        );
+
+      });
+
+
+    /* =======================================================
+       TESTIMONIAL CAROUSEL
+    ======================================================== */
+
+    const testimonials =
+      document.querySelectorAll(".testimonial-card");
+
+    let currentTestimonial = 0;
+
+
+    function showTestimonial(index) {
+
+      testimonials.forEach(card =>
+        card.classList.remove("active")
+      );
+
+      testimonials[index].classList.add("active");
+
+    }
+
+
+    document
+      .getElementById("nextTestimonial")
+      .addEventListener("click", () => {
+
+        currentTestimonial =
+          (currentTestimonial + 1)
+          % testimonials.length;
+
+        showTestimonial(currentTestimonial);
+
+      });
+
+
+    document
+      .getElementById("prevTestimonial")
+      .addEventListener("click", () => {
+
+        currentTestimonial =
+          (currentTestimonial - 1 + testimonials.length)
+          % testimonials.length;
+
+        showTestimonial(currentTestimonial);
+
+      });
+
+
+    /*
+      Auto slide setiap 5 detik.
+    */
+
+    setInterval(() => {
+
+      currentTestimonial =
+        (currentTestimonial + 1)
+        % testimonials.length;
+
+      showTestimonial(currentTestimonial);
+
+    }, 5000);
+
+
+    /* =======================================================
+       NEWSLETTER FORM
+    ======================================================== */
+
+    const newsletterForm =
+      document.getElementById("newsletterForm");
+
+
+    newsletterForm.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      const email =
+        document
+          .getElementById("emailInput")
+          .value
+          .trim();
+
+
+      const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+      if (!emailPattern.test(email)) {
+
+        showToast(
+          "Masukkan alamat email yang valid.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      showToast(
+        "Berhasil berlangganan! ☕",
+        "success"
+      );
+
+      newsletterForm.reset();
+
+    });
+
+
+    /* =======================================================
+       BACK TO TOP
+    ======================================================== */
+
+    backTop.addEventListener("click", () => {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
+
+
+    /* =======================================================
+       ESCAPE KEY
+    ======================================================== */
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key !== "Escape") return;
+
+      closeCart();
+      closeProductModal();
+
+      navMenu.classList.remove("active");
+
+      const icon =
+        menuToggle.querySelector("i");
+
+      icon.classList.remove("fa-xmark");
+      icon.classList.add("fa-bars");
+
+    });
+
+
+    /* =======================================================
+       IMAGE ERROR FALLBACK
+    ======================================================== */
+
+    document.addEventListener("error", event => {
+
+      if (
+        event.target.tagName === "IMG"
+        &&
+        event.target.dataset.fallback !== "true"
+      ) {
+
+        event.target.dataset.fallback = "true";
+
+        event.target.src =
+          "https://placehold.co/800x800/6f4e37/ffffff?text=Kopi+Kenangan";
+
+      }
+
+    }, true);
+
+
+    /* =======================================================
+       INITIALIZATION
+    ======================================================== */
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      renderProducts();
+
+      renderCart();
+
+    });
+
+  </script>
+
+</body>
+</html>
